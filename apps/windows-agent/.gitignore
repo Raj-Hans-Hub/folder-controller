@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Config + Secrets (CRITICAL)
+config.json
+credentials.json
+
+# Runtime data
+logs/
+*.log
+quarantine/
+backups/
+
+# Build
+dist/
+*.exe
+*.msi
+*.zip
+*.7z
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

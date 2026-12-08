@@ -1,0 +1,141 @@
+# ═══════════════════════════════════════════════════════
+# Folder Controller — Root .gitignore
+# ═══════════════════════════════════════════════════════
+
+# ─── Dependencies ───
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Lock files (optional — uncomment if you want to ignore) ───
+# package-lock.json
+# yarn.lock
+
+# ─── Environment variables ───
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+!.env.example
+!.env.production.example
+
+# ─── Build outputs ───
+dist/
+build/
+dist-ssr/
+*.local
+.vite/
+.vite-cache/
+
+# ─── Logs ───
+logs/
+*.log
+log.txt
+
+# ─── Runtime data (Agent) ───
+apps/windows-agent/config.json
+apps/windows-agent/credentials.json
+apps/windows-agent/dist/
+apps/windows-agent/*.exe
+
+# ─── Test artifacts ───
+coverage/
+.nyc_output/
+tests/**/__snapshots__/
+*.test-results.json
+
+# ─── Audit reports ───
+audit-report.json
+*-audit-report.json
+
+# ─── IDE / Editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── OS files ───
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ─── Temporary files ───
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+.cache/
+.parcel-cache/
+.eslintcache
+
+# ─── Database dumps (local testing) ───
+*.sqlite
+*.db
+*.sqlite3
+dump/
+backups/
+
+# ─── SSL / Certificates ───
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cer
+ssl/
+certificates/
+
+# ─── Secrets ───
+secrets.json
+config.secret.json
+.firebase/
+.serviceaccount.json
+*.keystore
+
+# ─── PM2 ───
+.pm2/
+pm2.log
+
+# ─── Redis dump ───
+dump.rdb
+
+# ─── Antivirus / temp scans ───
+clamav-tmp/
+uploads/tmp/
+
+# ─── Agent quarantine (if inside project) ───
+apps/windows-agent/quarantine/
+apps/windows-agent/backups/
+
+# ─── Documentation build ───
+docs/_build/
+docs/.doctrees/
+site/
+
+# ─── Vue/React specific ───
+apps/web/.vite/
+apps/web/dist/
+
+# ─── TypeScript ───
+*.tsbuildinfo
+
+# ─── Optional: ignore specific user files ───
+*.code-workspace
+.attach_pid*

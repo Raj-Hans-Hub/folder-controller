@@ -1,0 +1,5 @@
+{
+  "cloudUrl": "http://localhost:5000",
+  "logLevel": "info",
+  "backupRoot": null
+}

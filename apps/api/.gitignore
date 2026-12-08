@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.development
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+
+# Test
+coverage/
+
+# Uploads
+uploads/
+tmp/
+
+# Audit reports
+audit-report.json
+
+# Test data
+test-*.js
+!tests/
+
+
