@@ -7,7 +7,7 @@ let isConnected = false;
 
 export function getRedisClient() {
   if (!env.REDIS_URL) {
-    return null; // No Redis configured — use memory fallback
+    return null;
   }
 
   if (redisClient) return redisClient;
@@ -40,10 +40,6 @@ export function getRedisClient() {
 
     redisClient.on('close', () => {
       isConnected = false;
-    });
-
-    redisClient.connect().catch((err) => {
-      logger.warn('Redis initial connect failed', { error: err.message });
     });
 
     return redisClient;

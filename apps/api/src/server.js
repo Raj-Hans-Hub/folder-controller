@@ -1,21 +1,37 @@
-import http from 'node:http';
-import app from './app.js';
-import { env } from './config/env.js';
-import { connectDB, disconnectDB } from './config/database.js';
+// ⭐ Connect Redis BEFORE importing app
+// (because rate limiters initialize when app.js is imported)
+import { getRedisClient, disconnectRedis } from './config/redis.js';
 import logger from './config/logger.js';
-import { createWebSocketServer } from './sockets/webSocketServer.js';
+
+// Step 1: Initialize Redis first
+const redis = getRedisClient();
+if (redis) {
+  try {
+    await redis.connect();
+    // Wait a moment for 'connect' event to fire
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    logger.info('Redis ready for rate limiters');
+  } catch (err) {
+    logger.warn('Redis connection failed, rate limiters will use memory store', {
+      error: err.message
+    });
+  }
+}
+
+// Step 2: NOW import app (rate limiters will use Redis)
+const { default: app } = await import('./app.js');
+const { default: http } = await import('node:http');
+const { env } = await import('./config/env.js');
+const { connectDB, disconnectDB } = await import('./config/database.js');
+const { createWebSocketServer } = await import('./sockets/webSocketServer.js');
 
 async function start() {
   try {
     await connectDB();
 
     const PORT = env.PORT;
-
     const httpServer = http.createServer(app);
-
     const io = createWebSocketServer(httpServer);
-
-    // Make io accessible via req.app.get('io')
     app.set('io', io);
 
     httpServer.listen(PORT, () => {
@@ -34,6 +50,7 @@ async function start() {
 
       io.close();
       httpServer.close(async () => {
+        await disconnectRedis();
         await disconnectDB();
         logger.info('✅ Server closed. Bye!');
         process.exit(0);

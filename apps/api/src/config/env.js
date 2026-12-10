@@ -33,6 +33,9 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string(),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'debug']).default('info'),
 
+  
+  // Redis (optional — falls back to memory store)
+  REDIS_URL: z.string().optional(),
   // ─── Google Gemini ───
   GEMINI_API_KEY: z.string().min(1, 'GEMINI_API_KEY is required'),
 GEMINI_MODEL: z.string().default('gemini-4-hydrogen')
