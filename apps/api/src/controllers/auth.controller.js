@@ -7,7 +7,7 @@ const REFRESH_COOKIE_NAME = 'fc_refresh';
 const refreshCookieOptions = () => ({
   httpOnly: true,
   secure: env.NODE_ENV === 'production',
-  sameSite: 'strict',
+  sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
   path: '/api/v1/auth',
   maxAge: 7 * 24 * 60 * 60 * 1000
 });
@@ -22,6 +22,13 @@ export const signup = asyncHandler(async (req, res) => {
 export const signupVerify = asyncHandler(async (req, res) => {
   const result = await authService.verifySignup(req.body);
   res.status(201).json({ success: true, data: result });
+});
+
+export const resendSignupOTP = asyncHandler(async (req, res) => {
+  const result = await authService.resendSignupOTP({
+    verificationToken: req.body.verificationToken
+  });
+  res.status(200).json({ success: true, data: result });
 });
 
 // ─────────────────────────────── LOGIN ────────────────────────────────
@@ -72,14 +79,15 @@ export const refresh = asyncHandler(async (req, res) => {
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  // Revoke current session by finding from cookie
   const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
+  let userId = null;
 
   if (refreshToken) {
     const sessionService = await import('../services/session.service.js');
     const session = await sessionService.findSessionByRefreshToken(refreshToken);
     if (session) {
-      await authService.logout({ sessionId: session._id });
+      userId = session.userId.toString();
+      await authService.logout({ sessionId: session._id, userId });
     }
   }
 
@@ -90,7 +98,6 @@ export const logout = asyncHandler(async (req, res) => {
 // ─────────────────────────────── SESSIONS ─────────────────────────────
 
 export const listSessions = asyncHandler(async (req, res) => {
-  // Find current session by cookie
   const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
   let currentSessionId = null;
 
@@ -116,13 +123,7 @@ export const revokeSession = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: result });
 });
 
-
-export const resendSignupOTP = asyncHandler(async (req, res) => {
-  const result = await authService.resendSignupOTP({
-    verificationToken: req.body.verificationToken
-  });
-  res.status(200).json({ success: true, data: result });
-});
+// ─────────────────────────────── PASSWORD ─────────────────────────────
 
 export const changePassword = asyncHandler(async (req, res) => {
   const result = await authService.changePassword({
