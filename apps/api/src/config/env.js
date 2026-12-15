@@ -24,6 +24,7 @@ const envSchema = z.object({
   SMTP_USER: z.string(),
   SMTP_PASS: z.string(),
   SMTP_FROM: z.string(),
+  SENDGRID_API_KEY: z.string().optional(),   // ya required
 
   WHATSAPP_PROVIDER: z.enum(['twilio', 'meta']).default('twilio'),
   TWILIO_ACCOUNT_SID: z.string().optional(),
