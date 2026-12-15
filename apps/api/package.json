@@ -27,6 +27,7 @@
   "private": true,
   "dependencies": {
     "@google/genai": "^3.6.1",
+    "@sendgrid/mail": "^8.1.6",
     "argon2": "^0.41.1",
     "axios": "^1.21.1",
     "cookie-parser": "^1.4.7",

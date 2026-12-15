@@ -1,38 +1,17 @@
-import nodemailer from 'nodemailer';
+import sgMail from '@sendgrid/mail';
 import { env } from '../../config/env.js';
 import logger from '../../config/logger.js';
 import { otpEmailTemplate } from './templates.js';
 
-let transporter = null;
+let initialized = false;
 
-function getTransporter() {
-  if (transporter) return transporter;
-
-  // SendGrid configuration (or any SMTP)
-  const isProduction = env.NODE_ENV === 'production';
-
-  transporter = nodemailer.createTransport({
-    host: env.SMTP_HOST,
-    port: parseInt(env.SMTP_PORT, 10),
-    secure: parseInt(env.SMTP_PORT, 10) === 465, // true for 465, false for 587
-    auth: {
-      user: env.SMTP_USER,
-      pass: env.SMTP_PASS
-    },
-    // Timeouts — important for Render
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-    // TLS options
-    tls: {
-      rejectUnauthorized: false // Allow self-signed (some SMTP servers)
-    },
-    // Debug logging in dev
-    debug: !isProduction,
-    logger: !isProduction
-  });
-
-  return transporter;
+function initSendGrid() {
+  if (initialized) return;
+  if (!env.SENDGRID_API_KEY) {
+    throw new Error('SENDGRID_API_KEY is not set');
+  }
+  sgMail.setApiKey(env.SENDGRID_API_KEY);
+  initialized = true;
 }
 
 export async function sendOTPEmail({ to, name, otp, purpose }) {
@@ -44,38 +23,27 @@ export async function sendOTPEmail({ to, name, otp, purpose }) {
   });
 
   try {
-    logger.info('Sending OTP email', {
-      to,
-      host: env.SMTP_HOST,
-      port: env.SMTP_PORT,
-      user: env.SMTP_USER
-    });
+    initSendGrid();
 
-    const info = await getTransporter().sendMail({
-      from: env.SMTP_FROM,
+    logger.info('Sending OTP email via SendGrid API', { to });
+
+    const msg = {
       to,
+      from: env.SMTP_FROM,
       subject: `Your Folder Controller verification code: ${otp}`,
       text,
       html
-    });
+    };
 
-    logger.info('OTP email sent', {
-      to,
-      messageId: info.messageId,
-      response: info.response
-    });
+    await sgMail.send(msg);
 
-    return { success: true, messageId: info.messageId };
+    logger.info('OTP email sent via SendGrid API', { to });
+    return { success: true };
   } catch (error) {
-    // Detailed error logging
     logger.error('Failed to send OTP email', {
       to,
       error: error.message,
-      code: error.code,
-      command: error.command,
-      responseCode: error.responseCode,
-      response: error.response,
-      stack: error.stack
+      response: error.response?.body
     });
 
     if (env.NODE_ENV === 'development') {
@@ -89,15 +57,11 @@ export async function sendOTPEmail({ to, name, otp, purpose }) {
 
 export async function verifyEmailConnection() {
   try {
-    await getTransporter().verify();
-    logger.info('SMTP connection verified successfully');
+    initSendGrid();
+    logger.info('SendGrid API client initialized');
     return true;
   } catch (error) {
-    logger.error('SMTP connection failed', {
-      error: error.message,
-      code: error.code,
-      response: error.response
-    });
+    logger.error('SendGrid API client failed', { error: error.message });
     return false;
   }
 }
