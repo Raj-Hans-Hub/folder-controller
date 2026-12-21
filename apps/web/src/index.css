@@ -38,3 +38,23 @@
     @apply bg-white rounded-xl shadow-sm border border-gray-200;
   }
 }
+
+
+/* Mobile responsive table wrapper */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 560px;
+}
+
+/* Context menu ko screen ke andar rakhne ke liye */
+.context-menu {
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  left: clamp(8px, var(--menu-x, 0px), calc(100vw - 220px)) !important;
+  top: clamp(8px, var(--menu-y, 0px), calc(100vh - 260px)) !important;
+}

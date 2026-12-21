@@ -540,7 +540,7 @@ export default function FilesPage() {
           </p>
         </div>
       ) : (
-        <div className="card overflow-hidden">
+        <div className="card table-responsive">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase text-gray-500">
               <tr>
@@ -666,10 +666,13 @@ export default function FilesPage() {
 
       {contextMenu && (
         <div
-          className="fixed z-50 bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[200px]"
-          style={{ top: contextMenu.y, left: contextMenu.x }}
-          onClick={(e) => e.stopPropagation()}
-        >
+  className="fixed z-50 bg-white border border-gray-200 rounded-lg shadow-lg py-1 min-w-[200px] context-menu"
+  style={{
+    '--menu-x': `${contextMenu.x}px`,
+    '--menu-y': `${contextMenu.y}px`
+  }}
+  onClick={(e) => e.stopPropagation()}
+>
           {contextMenu.file.type === 'folder' && (
             <button
               onClick={() => {
