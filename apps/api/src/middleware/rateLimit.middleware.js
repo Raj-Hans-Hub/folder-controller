@@ -78,7 +78,7 @@ export const refreshLimiter = createLimiter({
 
 export const generalLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 10000000,
   message: 'Too many requests. Please slow down.',
   prefix: 'rl:general'
 });
@@ -91,8 +91,8 @@ const byUserOrIp = (req) => {
 };
 
 export const authUserLimiter = createLimiter({
-  windowMs: 1 * 1 * 1000,
-  max: 1000000,
+  windowMs: 60 * 60 * 1000,
+  max: 1000,
   message: 'Too many requests. Please slow down.',
   keyGenerator: byUserOrIp,
   prefix: 'rl:auth-user'
