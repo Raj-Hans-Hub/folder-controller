@@ -8,9 +8,9 @@ const NAV_ITEMS = [
   { to: '/folders', label: 'Monitored Folders', icon: 'folder' },
   { to: '/shared', label: 'Shared', icon: 'share' },
   { to: '/recovery', label: 'Recovery', icon: 'recovery' },
-  { to: '/sync-queue', label: 'Sync Queue', icon: 'refresh-cw' },
   { to: '/activity', label: 'Activity', icon: 'activity' },
   { to: '/sessions', label: 'Sessions', icon: 'key' },
+  { to: '/sync-queue', label: 'Sync Queue', icon: 'repeat' },
   { to: '/security', label: 'Security', icon: 'shield' }
 ];
 const ICONS = {
