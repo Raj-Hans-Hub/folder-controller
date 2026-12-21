@@ -325,30 +325,28 @@ function TokenModal({ data, onClose }) {
   <p className="text-sm font-semibold text-gray-900 mb-2 mt-4">
     📦 Step 2: Install & Connect
   </p>
-  <ol className="text-xs text-gray-700 space-y-1.5 list-decimal list-inside">
-    <li>
-      Install <strong>Node.js 22+</strong> from{' '}
-      <a
-        href="https://nodejs.org/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-brand-600 underline"
-      >
-        nodejs.org
-      </a>
-    </li>
-    <li>
-      Extract the ZIP to <code className="bg-white px-1 rounded">C:\FolderControllerAgent</code>
-    </li>
-    <li>Open CMD in that folder</li>
-    <li>
-      Run <code className="bg-white px-1 rounded">npm install</code>
-    </li>
-    <li>
-      Run <code className="bg-white px-1 rounded">npm start</code>
-    </li>
-    <li>Paste the token above when prompted</li>
-  </ol>
+ <ol className="text-xs text-gray-700 space-y-1.5 list-decimal list-inside">
+  <li>
+    Install <strong>Node.js 22+</strong> from{' '}
+    <a
+      href="https://nodejs.org/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-brand-600 underline"
+    >
+      nodejs.org
+    </a>{' '}
+    (one-time, if not installed)
+  </li>
+  <li>
+    Extract the ZIP to <code className="bg-white px-1 rounded">C:\FolderControllerAgent</code>
+  </li>
+  <li>
+    <strong>Double-click <code className="bg-white px-1 rounded">Start-Agent.bat</code></strong>{' '}
+    inside the extracted folder
+  </li>
+  <li>Paste the token above when prompted</li>
+</ol>
 
   <div className="mt-3 p-2 bg-amber-50 border border-amber-200 rounded text-xs text-amber-800">
     <strong>Optional:</strong> For auto-start on PC boot, install{' '}
