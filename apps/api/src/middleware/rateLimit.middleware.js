@@ -91,7 +91,7 @@ const byUserOrIp = (req) => {
 };
 
 export const authUserLimiter = createLimiter({
-  windowMs: 60 * 60 * 1000,
+  windowMs: 6 * 6 * 1000,
   max: 10000,
   message: 'Too many requests. Please slow down.',
   keyGenerator: byUserOrIp,
