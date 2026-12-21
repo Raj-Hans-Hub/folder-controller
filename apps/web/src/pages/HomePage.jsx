@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-medium mb-6">
             <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            AI-Powered
+            Powered By Sinfode
           </div>
 
           <h1 className="text-5xl font-bold text-gray-900 mb-6 leading-tight">
@@ -52,7 +52,7 @@ export default function HomePage() {
 
           <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
             Monitor, control, backup, and recover folders on your Windows PC
-            through a secure web dashboard. Powered by AI to find and understand
+            through a secure web dashboard. Powered by Agent to find and understand
             your documents instantly.
           </p>
 
@@ -79,8 +79,8 @@ export default function HomePage() {
             }
           />
           <FeatureCard
-            title="AI Document Search"
-            description="Find any document by describing it. AI understands your files."
+            title=" Document Search"
+            description="Find any document by describing it. Monitor-Agent understands your files."
             icon={
               <path
                 strokeLinecap="round"
