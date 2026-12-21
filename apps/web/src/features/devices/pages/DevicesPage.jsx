@@ -299,7 +299,7 @@ function TokenModal({ data, onClose }) {
           </div>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-4 mb-4">
+        {/* <div className="bg-gray-50 rounded-lg p-4 mb-4">
           <p className="text-xs font-medium text-gray-900 mb-2">Next steps:</p>
           <ol className="text-xs text-gray-600 space-y-1 list-decimal list-inside">
             <li>Open Folder Controller Agent on your Windows PC</li>
@@ -307,7 +307,62 @@ function TokenModal({ data, onClose }) {
             <li>Agent will connect automatically</li>
             <li>This PC will appear here</li>
           </ol>
-        </div>
+        </div> */}
+
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+  <p className="text-sm font-semibold text-gray-900 mb-2">
+    📥 Step 1: Download the Agent
+  </p>
+  <a
+    href="https://github.com/Raj-Hans-Hub/folder-controller/releases/download/v1.0.0-agent/FolderController-Agent.zip"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="btn-primary w-full text-sm mb-3 flex items-center justify-center gap-2"
+  >
+    ⬇ Download FolderController-Agent.zip
+  </a>
+
+  <p className="text-sm font-semibold text-gray-900 mb-2 mt-4">
+    📦 Step 2: Install & Connect
+  </p>
+  <ol className="text-xs text-gray-700 space-y-1.5 list-decimal list-inside">
+    <li>
+      Install <strong>Node.js 22+</strong> from{' '}
+      <a
+        href="https://nodejs.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-brand-600 underline"
+      >
+        nodejs.org
+      </a>
+    </li>
+    <li>
+      Extract the ZIP to <code className="bg-white px-1 rounded">C:\FolderControllerAgent</code>
+    </li>
+    <li>Open CMD in that folder</li>
+    <li>
+      Run <code className="bg-white px-1 rounded">npm install</code>
+    </li>
+    <li>
+      Run <code className="bg-white px-1 rounded">npm start</code>
+    </li>
+    <li>Paste the token above when prompted</li>
+  </ol>
+
+  <div className="mt-3 p-2 bg-amber-50 border border-amber-200 rounded text-xs text-amber-800">
+    <strong>Optional:</strong> For auto-start on PC boot, install{' '}
+    <a
+      href="https://github.com/aelassas/servy/releases"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline"
+    >
+      Servy
+    </a>{' '}
+    (free Windows service manager).
+  </div>
+</div>
 
         <div className="flex justify-end">
           <button onClick={onClose} className="btn-secondary">

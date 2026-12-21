@@ -27,7 +27,7 @@ if (!fs.existsSync(LOG_DIR)) {
 
 // Default config
 const DEFAULT_CONFIG = {
-  cloudUrl: 'http://localhost:5000',
+  cloudUrl: 'https://folder-controller-api.onrender.com',
   logLevel: 'info',
   backupRoot: null
 };
