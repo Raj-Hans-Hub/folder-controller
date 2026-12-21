@@ -63,6 +63,13 @@ activity: (
     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
   />
 ),
+repeat: (
+  <path
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4m14-2v2a4 4 0 01-4 4H3"
+  />
+),
   shield: (
     <path
       strokeLinecap="round"
