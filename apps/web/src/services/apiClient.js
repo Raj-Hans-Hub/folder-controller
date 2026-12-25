@@ -107,7 +107,7 @@ function normalizeError(error) {
   const apiError = data?.error || {};
   return {
     code: apiError.code || 'UNKNOWN_ERROR',
-    message: apiError.message || 'Something went wrong',
+    message: apiError.message || 'Pc Agent Offline  ',
     details: apiError.details || null,
     status
   };

@@ -1265,3 +1265,4 @@ export async function unhideFile({ userId, io, fileId, req = null }) {
     throw error;
   }
 }
+
